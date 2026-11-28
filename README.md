@@ -4,7 +4,7 @@
 
 | Каталог | Навички |
 | --- | --- |
-| [project](project/) | `chrome-devtools`, `luna-agent` |
+| [project](project/) | `chrome-devtools` |
 | [global](global/) | `game-craft`, `luna-agent`, `telegram-progress`, `unslop`, `unslop-text`, `update-readme` |
 
 Інструкції кожної навички є в її файлі `SKILL.md`. Для відновлення скопіюйте папку потрібної навички разом із супровідними файлами до `.agents/skills/` у проєкті або до `~/.codex/skills/` для загального використання.
