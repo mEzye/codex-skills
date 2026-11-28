@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Craft"
+  short_description: "Browser game art, UI, controls, and game feel"
+  default_prompt: "Use $game-craft to build or improve this browser game's visual style, interface, controls, and game feel."

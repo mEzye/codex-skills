@@ -1,0 +1,6 @@
+interface:
+  display_name: "Update-ReadMe"
+  short_description: "Чіткий README про призначення й використання"
+  default_prompt: "Використай $update-readme, щоб узгодити README з поточним продуктом і переписати його для користувача."
+policy:
+  allow_implicit_invocation: true
