@@ -1,9 +1,9 @@
 ---
-name: test-craft
+name: test-rules
 description: Write, review, and prune automated tests so they catch real regressions without bloating or slowing the suite. Use when adding or changing tests, when about to add tests after a code change, when a suite is slow or flaky, or for periodic test cleanup.
 ---
 
-# Test craft
+# Test rules
 
 A test earns its place when it fails for a real defect and passes for correct code. Every test also costs run time, maintenance, and attention. Write the few tests that protect behavior that matters, keep them fast and deterministic, and remove them once they stop protecting anything.
 

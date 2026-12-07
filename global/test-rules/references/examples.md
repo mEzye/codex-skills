@@ -1,4 +1,4 @@
-# Test craft examples
+# Test rules examples
 
 Short before-and-after pairs. Adapt them to the project's framework and conventions.
 
