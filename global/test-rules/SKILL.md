@@ -71,17 +71,21 @@ Timeouts are a safety net, not a synchronization mechanism. Debounce, throttle, 
 
 ## Pruning the suite
 
-Tests that no longer protect current behavior are pure cost. Removing them is part of maintenance, but it is a periodic job, not a reflex.
+Fewer good tests make a better codebase than many weak ones. Each change adds a few tests, and agents change code often, so weak and outdated tests pile up within days. Judge when to clean up by what has accumulated, not by how much time has passed.
 
 **During ordinary work**, do not start a cleanup pass after each change. Only remove or rewrite tests that the current change itself invalidated: tests of a deleted function, a removed feature, or behavior that was intentionally changed.
 
-**Do a dedicated cleanup** when one of these holds:
+**Do a dedicated cleanup** of an area when you see signs of accumulation there:
 
-- the suite is large or noticeably slow, or CI time keeps growing;
-- an area went through many changes or refactors and its tests have accumulated layers;
-- the suite has not been reviewed for a long time, on the order of months rather than days;
-- several tests are flaky;
+- one behavior is covered by several tests, or the area has many more tests than distinct behaviors;
+- the test file has grown faster than the code it tests, or rivals it in size;
+- recent changes kept editing existing tests only to keep them passing, which shows the tests are tied to implementation, not behavior;
+- you are about to add a test and find near-copies of it already there;
+- the suite or the area takes noticeably longer to run than before, or a few slow tests dominate the run time;
+- tests in the area fail intermittently;
 - the user asks for it.
+
+If you notice these signs while doing other work, finish that work first, then do the cleanup as a separate step and commit, or tell the user the area needs one.
 
 **How to clean up:**
 
