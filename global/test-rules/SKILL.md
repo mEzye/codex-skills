@@ -1,6 +1,6 @@
 ---
 name: test-rules
-description: Write, review, and prune automated tests so they catch real regressions without bloating or slowing the suite. Use when adding or changing tests, when about to add tests after a code change, when a suite is slow or flaky, or for periodic test cleanup.
+description: Write, review, and prune automated tests so they catch real regressions without bloating or slowing the suite. Use when adding or changing tests, when about to add tests after a code change, when a suite is slow or flaky, or when the user asks to clean up tests.
 ---
 
 # Test rules
@@ -73,21 +73,22 @@ Timeouts are a safety net, not a synchronization mechanism. Debounce, throttle, 
 
 Fewer good tests make a better codebase than many weak ones. Each change adds a few tests, and agents change code often, so weak and outdated tests pile up within days. Judge when to clean up by what has accumulated, not by how much time has passed.
 
-**During ordinary work**, do not start a cleanup pass after each change. Only remove or rewrite tests that the current change itself invalidated: tests of a deleted function, a removed feature, or behavior that was intentionally changed.
+**Cleanup never starts on its own.** Do not run a cleanup pass, and do not audit the suite looking for cleanup candidates, unless the user asks for it. Writing or changing tests for a task is not a request to clean up.
 
-**Do a dedicated cleanup** of an area when you see signs of accumulation there:
+**During ordinary work**, only remove or rewrite tests that the current change itself invalidated: tests of a deleted function, a removed feature, or behavior that was intentionally changed. That is part of the change, not a cleanup.
+
+**When to suggest a cleanup.** Do not search for these signs. If you happen to see them clearly in the code you are already working with, they show that tests have accumulated:
 
 - one behavior is covered by several tests, or the area has many more tests than distinct behaviors;
 - the test file has grown faster than the code it tests, or rivals it in size;
 - recent changes kept editing existing tests only to keep them passing, which shows the tests are tied to implementation, not behavior;
 - you are about to add a test and find near-copies of it already there;
 - the suite or the area takes noticeably longer to run than before, or a few slow tests dominate the run time;
-- tests in the area fail intermittently;
-- the user asks for it.
+- tests in the area fail intermittently.
 
-If you notice these signs while doing other work, finish that work first, then do the cleanup as a separate step and commit, or tell the user the area needs one.
+Suggest a cleanup only in a large, complex project with a big test suite, where accumulated tests have a real cost. Finish the current task first, then ask the user once, naming the area and the signs you saw. Do not clean up until the user agrees. In a small or pet project, do not suggest it.
 
-**How to clean up:**
+**How to clean up**, once the user has asked or agreed:
 
 1. Measure first: total run time and the slowest tests from the runner's durations report.
 2. Find candidates: tests of removed or changed behavior, duplicates, implementation mirrors, constant and literal checks, oversized snapshots, timer-based waits.
