@@ -1,4 +1,0 @@
-interface:
-  display_name: "Test Craft"
-  short_description: "Useful, fast tests and timely cleanup"
-  default_prompt: "Use $test-craft to write or review tests that catch real regressions without slowing the suite."
